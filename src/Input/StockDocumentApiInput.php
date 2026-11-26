@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Simplia\Api\Input;
 
+use Simplia\Api\Enum\StockDocumentSubtype;
 use Simplia\Api\Enum\StockDocumentType;
 
 /**
@@ -52,6 +53,51 @@ final class StockDocumentApiInput extends AbstractApiInput {
      */
     public function setType(StockDocumentType $type): self {
         $this->params['type'] = $type;
+
+        return $this;
+    }
+
+    /**
+     * Why the goods move, as the created document's `subtype` will read. For `stock_input`: `stock_input_supplier` (purchase from a supplier), `stock_input_found` (found during a stock count), `stock_input_commission` (consignment goods received). For `stock_output`: `stock_output_manual` (manual issue), `stock_output_supplier_return` (returned to the supplier), `stock_output_reclaim` (sent to the supplier as a warranty claim), `stock_output_destroyed` (written off), `stock_output_consumption` (the shop's own use), `stock_output_sample` (sample or gift); for consignment stock `stock_output_commission`, `stock_output_supplier_return_commission`, `stock_output_reclaim_commission`, `stock_output_destroyed_commission`, `stock_output_consumption_commission`, `stock_output_sample_commission`. A value of the other direction is a 422 violation at `subtype` with code `wrong_direction`. Sales, transfers and production are posted by their own flows and cannot be claimed here. A `stock_input_supplier` or `stock_input_commission` receipt is a purchase: it becomes the items' latest purchase, at the line price — 0 until the rows are priced with `PUT /api/3/documents/{id}/rows/price`. Omit to leave the reason unset, as before.
+     */
+    public function setSubtype(?StockDocumentSubtype $subtype): self {
+        $this->params['subtype'] = $subtype;
+
+        return $this;
+    }
+
+    /**
+     * Identifier of the supplier the goods come from or go back to (`Supplier.id`), read back as the document's `supplier`. An unknown id is a 422 violation. Omit, together with `supplier_code`, for a document without a supplier.
+     */
+    public function setSupplierId(?int $supplierId): self {
+        $this->params['supplier_id'] = $supplierId;
+
+        return $this;
+    }
+
+    /**
+     * Code of the supplier (`Supplier.code`), the one the shop's accounting export identifies it by; used instead of or alongside `supplier_id`. A code no supplier has, or one that several suppliers share, is a 422 violation at `supplier_code` (`not_found`, `ambiguous`); sent with `supplier_id`, both must name the same supplier (`supplier_mismatch`). An empty string is ignored.
+     */
+    public function setSupplierCode(?string $supplierCode): self {
+        $this->params['supplier_code'] = $supplierCode;
+
+        return $this;
+    }
+
+    /**
+     * Number of the document in the system the movement comes from, such as the supplier's invoice or the ERP's receipt number, printed on the stock document as its reference. At most 255 characters; an empty string is ignored.
+     */
+    public function setReference(?string $reference): self {
+        $this->params['reference'] = $reference;
+
+        return $this;
+    }
+
+    /**
+     * Free-text note on the document, read back as its `note`. At most 10000 characters; an empty string is ignored.
+     */
+    public function setNote(?string $note): self {
+        $this->params['note'] = $note;
 
         return $this;
     }
