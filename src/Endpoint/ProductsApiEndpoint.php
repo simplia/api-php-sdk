@@ -13,6 +13,7 @@ use Simplia\Api\Entity\ImageApiEntity;
 use Simplia\Api\Entity\ProductApiEntity;
 use Simplia\Api\FieldConfig\ImageApiFieldConfig;
 use Simplia\Api\FieldConfig\ProductApiFieldConfig;
+use Simplia\Api\Input\ProductAttributesBatchApiInput;
 use Simplia\Api\Input\ProductCreateApiInput;
 use Simplia\Api\Input\ProductImageUploadApiInput;
 use Simplia\Api\Input\ProductUpdateApiInput;
@@ -51,6 +52,17 @@ final class ProductsApiEndpoint extends AbstractApiEndpoint {
         $result = $this->request('POST', 'products', [], $input, $fields, RequestHandler::JSON, $idempotencyKey);
 
         return new ProductApiEntity($result ?? throw new \UnexpectedValueException('The API answered without a body.'));
+    }
+
+    /**
+     * Set product attributes.
+     * Permission: api:product:update-attributes.
+     * @return list<ProductApiEntity>
+     */
+    public function updateAttributes(ProductAttributesBatchApiInput $input, ?ProductApiFieldConfig $fields = null): array {
+        $result = $this->request('PUT', 'products/attributes/batch', [], $input, $fields);
+
+        return array_values(array_map(static fn(array $row) => new ProductApiEntity($row), $result ?? []));
     }
 
     /**

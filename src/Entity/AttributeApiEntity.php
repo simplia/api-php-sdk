@@ -41,7 +41,7 @@ final class AttributeApiEntity extends AbstractApiEntity {
     }
 
     /**
-     * What a value of the attribute is: `text`, `integer` or `boolean` (a product stores one `value`, as text), `choice` (one of `values`) or `multi_choice` (several of `values`).
+     * What a value of the attribute is: `text`, `number` or `boolean` (a product's `attributes` row carries it in the field of the same name), `choice` (one of `values`) or `multi_choice` (several of `values`).
      */
     public function getType(): AttributeType {
         return $this->readEnum('type', AttributeType::class);

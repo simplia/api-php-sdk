@@ -18,7 +18,7 @@ use Simplia\Api\FieldConfig\Attribute\AttributeValueReferenceApiFieldConfig;
  */
 final class ProductAttributeApiFieldConfig extends AbstractApiFieldConfig {
     /**
-     * The attribute; its `type` says which of `value` and `values` carries the answer.
+     * The attribute; its `type` names the field that carries the answer.
      */
     public function selectAttribute(AttributeReferenceApiFieldConfig $config): self {
         $this->fields['attribute'] = $config;
@@ -27,10 +27,28 @@ final class ProductAttributeApiFieldConfig extends AbstractApiFieldConfig {
     }
 
     /**
-     * The stored value, as text, for a `text`, `integer` or `boolean` attribute — a number or a yes/no is stored as text too. Null for a choice attribute.
+     * The value of a `text` attribute. Null for the other kinds.
      */
-    public function selectValue(): self {
-        $this->fields['value'] = true;
+    public function selectText(): self {
+        $this->fields['text'] = true;
+
+        return $this;
+    }
+
+    /**
+     * The value of a `number` attribute (decimals allowed, e.g. 7.45). Null for the other kinds, and when the shop stores a value this API cannot express (such as a range like "3-6"); such a row cannot be written back.
+     */
+    public function selectNumber(): self {
+        $this->fields['number'] = true;
+
+        return $this;
+    }
+
+    /**
+     * The value of a `boolean` attribute. Null for the other kinds, and when the shop stores a value this API cannot express; such a row cannot be written back.
+     */
+    public function selectBoolean(): self {
+        $this->fields['boolean'] = true;
 
         return $this;
     }

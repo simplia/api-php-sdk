@@ -118,7 +118,7 @@ final class ProductApiEntity extends AbstractApiEntity {
     }
 
     /**
-     * What the product says about itself in the shop's attributes — its colour, material, size — in the shop's order: for each, the attribute, and either one `value` or the chosen `values`. Empty when the product carries none.
+     * What the product says about itself in the shop's attributes — its colour, material, size — in the shop's order: for each, the attribute and its value in the field named like its `type` (`text`, `number`, `boolean`) or the chosen `values`. Empty when the product carries none.
      * @return list<ProductAttributeApiEntity>
      */
     public function getAttributes(): array {

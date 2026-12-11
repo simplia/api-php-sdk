@@ -15,21 +15,35 @@ use Simplia\Api\Entity\Attribute\AttributeValueReferenceApiEntity;
 use Simplia\Api\FieldConfig\Product\ProductAttributeApiFieldConfig;
 
 /**
- * One attribute of a product: the attribute, and either the one `value` the product stores (a `text`, `integer` or `boolean` attribute) or the `values` chosen for it (a `choice` or `multi_choice` attribute). Both when the shop stored both.
+ * One attribute of a product: the attribute, and its value in the one field named like `attribute.type` — `text` (a string), `number` (a JSON number) or `boolean` (true or false) — or, for a `choice` or `multi_choice` attribute, the chosen `values`. The other fields are null (`values` empty). When all of them are empty the shop stores a value this API cannot express; such a row cannot be written back.
  */
 final class ProductAttributeApiEntity extends AbstractApiEntity {
     /**
-     * The attribute; its `type` says which of `value` and `values` carries the answer.
+     * The attribute; its `type` names the field that carries the answer.
      */
     public function getAttribute(): AttributeReferenceApiEntity {
         return $this->readEntity('attribute', AttributeReferenceApiEntity::class);
     }
 
     /**
-     * The stored value, as text, for a `text`, `integer` or `boolean` attribute — a number or a yes/no is stored as text too. Null for a choice attribute.
+     * The value of a `text` attribute. Null for the other kinds.
      */
-    public function getValue(): ?string {
-        return $this->readStringOrNull('value');
+    public function getText(): ?string {
+        return $this->readStringOrNull('text');
+    }
+
+    /**
+     * The value of a `number` attribute (decimals allowed, e.g. 7.45). Null for the other kinds, and when the shop stores a value this API cannot express (such as a range like "3-6"); such a row cannot be written back.
+     */
+    public function getNumber(): ?float {
+        return $this->readFloatOrNull('number');
+    }
+
+    /**
+     * The value of a `boolean` attribute. Null for the other kinds, and when the shop stores a value this API cannot express; such a row cannot be written back.
+     */
+    public function getBoolean(): ?bool {
+        return $this->readBoolOrNull('boolean');
     }
 
     /**

@@ -43,7 +43,7 @@ final class AttributeApiFieldConfig extends AbstractApiFieldConfig {
     }
 
     /**
-     * What a value of the attribute is: `text`, `integer` or `boolean` (a product stores one `value`, as text), `choice` (one of `values`) or `multi_choice` (several of `values`).
+     * What a value of the attribute is: `text`, `number` or `boolean` (a product's `attributes` row carries it in the field of the same name), `choice` (one of `values`) or `multi_choice` (several of `values`).
      */
     public function selectType(): self {
         $this->fields['type'] = true;

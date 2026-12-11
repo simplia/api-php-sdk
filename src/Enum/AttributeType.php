@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace Simplia\Api\Enum;
 
 /**
- * What a value of the attribute is: `text`, `integer` or `boolean` (a product stores one `value`, as text), `choice` (one of `values`) or `multi_choice` (several of `values`).
+ * What a value of the attribute is: `text`, `number` or `boolean` (a product's `attributes` row carries it in the field of the same name), `choice` (one of `values`) or `multi_choice` (several of `values`).
  * Carried by Attribute.type, Attribute.AttributeReference.type.
  */
 enum AttributeType: string {
@@ -18,5 +18,5 @@ enum AttributeType: string {
     case Choice = 'choice';
     case MultiChoice = 'multi_choice';
     case Text = 'text';
-    case Integer = 'integer';
+    case Number = 'number';
 }

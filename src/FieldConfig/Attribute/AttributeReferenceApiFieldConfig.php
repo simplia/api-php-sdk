@@ -43,7 +43,7 @@ final class AttributeReferenceApiFieldConfig extends AbstractApiFieldConfig {
     }
 
     /**
-     * What a value of the attribute is: `text`, `integer` or `boolean` (the row carries one `value`), `choice` (one of the attribute's values, in `values`) or `multi_choice` (several, in `values`).
+     * What a value of the attribute is: `text`, `number` or `boolean` (a product's row carries it in the field of the same name), `choice` (one of the attribute's values, in `values`) or `multi_choice` (several, in `values`).
      */
     public function selectType(): self {
         $this->fields['type'] = true;
